@@ -52,7 +52,7 @@ export const dentists: readonly Dentist[] = [
     srcSet: `${farman400} 400w, ${farman} 640w`,
     width: 640,
     height: 800,
-    alt: 'Portrait of Dr Farman, dentist at Jaskani Dental Clinic',
+    alt: 'Portrait of Dr Farman, dentist at Jaskani Dental Care',
   },
   {
     id: 'dr-usama-rehman',
@@ -63,7 +63,7 @@ export const dentists: readonly Dentist[] = [
     srcSet: `${usama400} 400w, ${usama} 640w`,
     width: 640,
     height: 800,
-    alt: 'Portrait of Dr Usama Rehman, dental surgeon at Jaskani Dental Clinic',
+    alt: 'Portrait of Dr Usama Rehman, dental surgeon at Jaskani Dental Care',
   },
   {
     id: 'dr-adnan',
@@ -74,6 +74,6 @@ export const dentists: readonly Dentist[] = [
     srcSet: `${adnan400} 400w, ${adnan} 640w`,
     width: 640,
     height: 800,
-    alt: 'Portrait of Dr Adnan, dentist at Jaskani Dental Clinic',
+    alt: 'Portrait of Dr Adnan, dentist at Jaskani Dental Care',
   },
 ]

@@ -14,7 +14,7 @@ export interface Faq {
 export const faqs: readonly Faq[] = [
   {
     id: 'services',
-    question: 'What dental services are available at Jaskani Dental Clinic?',
+    question: 'What dental services are available at Jaskani Dental Care?',
     answer:
       'The clinic offers preventive care such as consultations, scaling and polishing, oral prophylaxis and fluoride treatment; restorative treatments including fillings, root canal treatment, extractions, crowns, bridges and dentures; and cosmetic options such as teeth whitening and smile design. If you are looking for something not listed here, please call to ask.',
   },

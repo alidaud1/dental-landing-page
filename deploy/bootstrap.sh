@@ -27,6 +27,9 @@ set -euo pipefail
 DOMAIN="${DOMAIN:-}"
 EMAIL="${EMAIL:-}"
 GITHUB_REPO="${GITHUB_REPO:-alidaud1/dental-landing-page}"
+# Extra hostnames to serve, space separated. These 301 to $DOMAIN so the site
+# has exactly one indexable address.
+REDIRECT_FROM="${REDIRECT_FROM:-}"
 APP_DIR="${APP_DIR:-/opt/jaskani}"
 DEPLOY_USER="${DEPLOY_USER:-deploy}"
 IMAGE="ghcr.io/${GITHUB_REPO,,}"
@@ -214,7 +217,7 @@ cat > /etc/nginx/sites-available/jaskani <<HTTPCONF
 server {
     listen 80;
     listen [::]:80;
-    server_name ${DOMAIN};
+    server_name ${DOMAIN}${REDIRECT_FROM:+ }${REDIRECT_FROM};
 
     access_log /var/log/nginx/jaskani.access.log;
     error_log  /var/log/nginx/jaskani.error.log;

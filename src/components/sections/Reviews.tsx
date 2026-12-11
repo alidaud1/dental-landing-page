@@ -57,7 +57,7 @@ export function Reviews() {
                 id="reviews-title"
                 eyebrow="Patient feedback"
                 title="We would rather you heard it from patients directly."
-                description="Rather than publish quotes and star ratings we cannot independently verify, this page leaves them out. If you want a sense of how the clinic treats people, search for Jaskani Dental Clinic, G-13 and read what patients have written themselves — or call and ask."
+                description="Rather than publish quotes and star ratings we cannot independently verify, this page leaves them out. If you want a sense of how the clinic treats people, search for Jaskani Dental Care, G-13 and read what patients have written themselves — or call and ask."
                 align="center"
               />
             </div>

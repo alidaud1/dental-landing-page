@@ -40,7 +40,7 @@ export function Logo({ tone = 'light', className }: { tone?: 'light' | 'dark'; c
             dark ? 'text-brand-200' : 'text-brand-600',
           )}
         >
-          Dental Clinic
+          Dental Care
         </span>
       </span>
     </a>

@@ -71,5 +71,5 @@ export const heroImage = {
   sizes: '(min-width: 1024px) 640px, 100vw',
   width: 1200,
   height: 800,
-  alt: 'The treatment room at Jaskani Dental Clinic, with a dental chair, overhead light and instrument tray',
+  alt: 'The treatment room at Jaskani Dental Care, with a dental chair, overhead light and instrument tray',
 }

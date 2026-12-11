@@ -40,7 +40,8 @@ These appeared on the old site. None are on the new one.
 | 2.7 | **Service descriptions** | Written to be informational, not diagnostic — they describe what a treatment generally involves, never that it suits a particular patient. | A dentist should read these for clinical accuracy. |
 | 2.8 | **Dentist / team details** | **Partly resolved.** An "Our Dentists" section now publishes real photographs of Dr Farman, Dr Usama Rehman and Dr Adnan. | Still needed: each dentist's **qualifications** (BDS, FCPS, etc.), **PMDC registration numbers**, the exact title for Dr Farman and Dr Adnan, and any special interests. See §9. |
 | 2.9 | **Social profiles** | No social links anywhere — none were found, and fake ones are worse than none. | Send real profile URLs if they exist. |
-| 2.10 | **Production domain** | No `canonical` tag and no sitemap, because the final URL is unknown. `robots.txt` has the sitemap line commented out. | Confirm the domain, then canonical, `og:url` and a sitemap can be added. |
+| 2.10 | **Production domain** | **Resolved.** `jaskanidentalcare.com` is registered and live. Canonical tag, `og:url`, absolute `og:image` and `sitemap.xml` are all in place. | — |
+| 2.11 | **Business name** | **Changed to "Jaskani Dental Care"** throughout, on your instruction, to match the registered domain. The previous site and the first build said "Jaskani Dental Clinic". | **Confirm this is the legal/trading name** before it goes on a Google Business Profile or any registration — the name, domain and website must agree or verification tends to fail. |
 
 ---
 

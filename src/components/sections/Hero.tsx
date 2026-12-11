@@ -71,7 +71,7 @@ export function Hero() {
             className="mt-5 max-w-[52ch] text-base leading-relaxed text-ink-muted sm:text-lg"
           >
             Thoughtful dental care, clear guidance and a comfortable experience for every smile.
-            Visit Jaskani Dental Clinic in G-13, Islamabad.
+            Visit Jaskani Dental Care in G-13, Islamabad.
           </p>
 
           <div

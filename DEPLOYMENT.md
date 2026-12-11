@@ -24,7 +24,7 @@ restarts. No manual step after the one-time setup below.
 | | |
 |---|---|
 | VPS | `31.97.188.80` (Hostinger, Ubuntu 22.04, nginx 1.18 already installed) |
-| Hostname | `jaskani.techtrigger.org` |
+| Hostname | `jaskanidentalcare.com` (primary) · `jaskani.techtrigger.org` redirects to it |
 | DNS | Managed at Hostinger (`ns1/ns2.dns-parking.com`) |
 | Image | `ghcr.io/alidaud1/dental-landing-page` |
 | Form email | `farmanbaloch47466@gmail.com` via Web3Forms |
@@ -39,11 +39,12 @@ restarts. No manual step after the one-time setup below.
 
 ## Step 1 — Point DNS at the VPS
 
-In **hPanel → Domains → techtrigger.org → DNS / Nameservers**, add:
+DNS for `jaskanidentalcare.com` is managed at **Spaceship** (the registrar), not Hostinger. In Spaceship → the domain → **Advanced DNS**, add:
 
 | Type | Name | Points to | TTL |
 |---|---|---|---|
-| A | `jaskani` | `31.97.188.80` | 14400 |
+| A | `@` | `31.97.188.80` | Automatic |
+| A | `www` | `31.97.188.80` | Automatic |
 
 Leave every existing record alone — the root `A` records and the `www` CNAME
 point at Hostinger shared hosting and must stay as they are.
@@ -51,7 +52,7 @@ point at Hostinger shared hosting and must stay as they are.
 Wait for it to propagate before step 2 — usually a few minutes:
 
 ```bash
-dig +short jaskani.techtrigger.org
+dig +short jaskanidentalcare.com
 # must print 31.97.188.80
 ```
 
@@ -70,7 +71,9 @@ curl -fsSL https://raw.githubusercontent.com/alidaud1/dental-landing-page/main/d
 # Read it before running it — never pipe a remote script straight into bash.
 less bootstrap.sh
 
-sudo DOMAIN=jaskani.techtrigger.org EMAIL=ahmed.media71@gmail.com bash bootstrap.sh
+sudo DOMAIN=jaskanidentalcare.com \
+     REDIRECT_FROM="www.jaskanidentalcare.com jaskani.techtrigger.org" \
+     EMAIL=ahmed.media71@gmail.com bash bootstrap.sh
 ```
 
 It installs Docker, nginx and certbot (skipping anything already present),
@@ -149,7 +152,7 @@ Same page, **Variables** tab (not Secrets):
 
 | Variable | Value | Why |
 |---|---|---|
-| `SITE_DOMAIN` | `jaskani.techtrigger.org` | Used by the post-deploy health check |
+| `SITE_DOMAIN` | `jaskanidentalcare.com` | Used by the post-deploy health check |
 | `DEPLOY_TO_VPS` | `true` | **The on/off switch.** Leave unset until steps 2 and 3 are done; deploys skip cleanly until then |
 | `VITE_WEB3FORMS_KEY` | `a7eea725-1feb-4bcd-b7b8-624f972b2c2d` | **Already set.** Without it the live form runs in demo mode |
 
@@ -214,7 +217,7 @@ Watch it in the Actions tab. It will build, push to GHCR, pull on the VPS, wait
 for the container to report healthy, and then verify the live URL actually
 returns the clinic site.
 
-Then open `https://jaskani.techtrigger.org`.
+Then open `https://jaskanidentalcare.com`.
 
 ### After the first successful deploy
 
@@ -222,7 +225,7 @@ Update the form's registered URL in the Web3Forms dashboard → your form →
 **Form Details** → from `http://localhost:5173/#appointment` to:
 
 ```
-https://jaskani.techtrigger.org/#appointment
+https://jaskanidentalcare.com/#appointment
 ```
 
 This field is a label used to identify the form in the dashboard, not an

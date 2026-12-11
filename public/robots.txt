@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Add the real production URL here once the domain is confirmed:
-# Sitemap: https://your-domain/sitemap.xml
+Sitemap: https://jaskanidentalcare.com/sitemap.xml

@@ -41,7 +41,7 @@ export type SubmitResult =
 /** Plain-text rendering, used for the WhatsApp fallback and the email body. */
 export function formatAppointmentMessage(draft: AppointmentDraft): string {
   const lines = [
-    'Appointment request — Jaskani Dental Clinic',
+    'Appointment request — Jaskani Dental Care',
     `Name: ${draft.name.trim()}`,
     `Phone: ${draft.phone.trim()}`,
     `Treatment: ${draft.service}`,
@@ -147,7 +147,7 @@ function web3formsPayload(draft: AppointmentDraft, accessKey: string): Record<st
   return {
     access_key: accessKey,
     subject: `Appointment request — ${draft.name.trim()} (${draft.service})`,
-    from_name: 'Jaskani Dental Clinic website',
+    from_name: 'Jaskani Dental Care website',
     Name: draft.name.trim(),
     Phone: draft.phone.trim(),
     Treatment: draft.service,

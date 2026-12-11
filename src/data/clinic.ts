@@ -9,8 +9,15 @@
 
 const PHONE_INTERNATIONAL = '+923151932127'
 
+/**
+ * Production origin. Used for the canonical tag, og:url and the sitemap.
+ * jaskani.techtrigger.org 301-redirects here, so this is the single address
+ * search engines and patients should ever see.
+ */
+export const SITE_ORIGIN = 'https://jaskanidentalcare.com'
+
 export const clinic = {
-  name: 'Jaskani Dental Clinic',
+  name: 'Jaskani Dental Care',
   shortName: 'Jaskani',
   tagline: 'Dental care in G-13, Islamabad',
   description:
@@ -47,7 +54,7 @@ export const clinic = {
    * verified the clinic's Google Business listing, so we must not fabricate one.
    */
   directionsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Jaskani+Dental+Clinic+Street+87+G-13+Islamabad',
+    'https://www.google.com/maps/search/?api=1&query=Jaskani+Dental+Care+Street+87+G-13+Islamabad',
 
   /** NEEDS CONFIRMATION: opening hours and holiday schedule. */
   hours: {
