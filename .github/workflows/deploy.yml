@@ -144,10 +144,31 @@ jobs:
           echo "Deploying tag: $TAG"
 
       - name: Set up SSH
+        env:
+          # Via env rather than inline, so the key never lands in the rendered
+          # command and a stray quote in it cannot break the shell.
+          DEPLOY_KEY: ${{ secrets.VPS_SSH_KEY }}
         run: |
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
-          printf '%s\n' "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/id_deploy
+
+          # Normalise before writing. A key pasted through a Windows terminal
+          # or some editors arrives with CRLF line endings, which OpenSSH
+          # rejects with an opaque "error in libcrypto". Strip the CR and
+          # guarantee the trailing newline OpenSSH also requires.
+          printf '%s\n' "$DEPLOY_KEY" | tr -d '\r' | sed -e '$a\' > ~/.ssh/id_deploy
           chmod 600 ~/.ssh/id_deploy
+
+          # Fail here, with a readable explanation, rather than 40 lines later
+          # on "Permission denied (publickey)" which looks like the wrong key
+          # rather than an unparseable one.
+          if ! ssh-keygen -y -f ~/.ssh/id_deploy > /dev/null 2>&1; then
+            echo "::error title=VPS_SSH_KEY is not a valid private key::OpenSSH could not parse the secret. Check that you pasted the PRIVATE key (from /home/deploy/.ssh/deploy_key, not the .pub file), that the -----BEGIN and -----END lines are both included, and that nothing was truncated or re-wrapped."
+            echo "Lines in secret: $(wc -l < ~/.ssh/id_deploy)  (an ed25519 key is normally 7)"
+            echo "First line: $(head -1 ~/.ssh/id_deploy)"
+            echo "Last line:  $(tail -1 ~/.ssh/id_deploy)"
+            exit 1
+          fi
+          echo "Private key parsed successfully."
 
           if [ -n "${{ secrets.VPS_KNOWN_HOSTS }}" ]; then
             printf '%s\n' "${{ secrets.VPS_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
