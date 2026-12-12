@@ -1,3 +1,5 @@
+> **Redesign migration:** The runtime now includes the clinic API and requires the updated Compose data volume. Read [OPERATIONS.md](OPERATIONS.md) before deploying the new version. Older nginx-container details below describe the legacy setup.
+
 # Deployment
 
 Push to `main` → GitHub Actions builds a Docker image → VPS pulls it and

@@ -27,9 +27,19 @@ services:
       retries: 3
       start_period: 5s
 
-    # Static file server: it needs no write access and no extra privileges.
+    environment:
+      SITE_ORIGIN: https://jaskanidentalcare.com
+      ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:-}
+      WEB3FORMS_KEY: ${WEB3FORMS_KEY:-}
+      TRUST_PROXY: '1'
+    volumes:
+      - clinic-data:/app/data
+
+    # Only the dedicated data volume is writable.
     read_only: true
     tmpfs:
+      - /tmp
+      # Keep legacy nginx paths available for a rollback to the previous image.
       - /var/cache/nginx
       - /var/run
     security_opt:
@@ -40,3 +50,6 @@ services:
       options:
         max-size: '10m'
         max-file: '3'
+
+volumes:
+  clinic-data:

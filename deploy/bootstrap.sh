@@ -171,8 +171,16 @@ services:
       timeout: 3s
       retries: 3
       start_period: 5s
+    environment:
+      SITE_ORIGIN: https://${DOMAIN}
+      ADMIN_PASSWORD_HASH: \${ADMIN_PASSWORD_HASH:-}
+      WEB3FORMS_KEY: \${WEB3FORMS_KEY:-}
+      TRUST_PROXY: '1'
+    volumes:
+      - clinic-data:/app/data
     read_only: true
     tmpfs:
+      - /tmp
       - /var/cache/nginx
       - /var/run
     security_opt:
@@ -182,6 +190,8 @@ services:
       options:
         max-size: '10m'
         max-file: '3'
+volumes:
+  clinic-data:
 COMPOSE
 chown "$DEPLOY_USER:$DEPLOY_USER" "$APP_DIR/docker-compose.yml"
 ok "compose file written"
@@ -222,7 +232,8 @@ server {
     access_log /var/log/nginx/jaskani.access.log;
     error_log  /var/log/nginx/jaskani.error.log;
 
-    client_max_body_size 1m;
+    # Admin images are up to 3 MB; JSON/base64 encoding adds overhead.
+    client_max_body_size 6m;
     limit_req zone=jaskani_general burst=60 nodelay;
 
     location /.well-known/acme-challenge/ {

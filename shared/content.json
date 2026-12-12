@@ -1,0 +1,466 @@
+{
+  "clinic": {
+    "name": "Jaskani Dental Care",
+    "tagline": "Dental care, with you in mind.",
+    "phone": "+923151932127",
+    "phoneDisplay": "0315 1932127",
+    "street": "Street 87, G-13/1",
+    "locality": "Islamabad",
+    "postalCode": "44034",
+    "hours": "Please call to confirm today’s hours.",
+    "hoursNote": "Ask the team about evening appointments and holiday availability.",
+    "holidayNotice": "",
+    "mapsUrl": "https://maps.app.goo.gl/6Mppky9PFgNH1QDF7",
+    "mapsVerified": true,
+    "responseNote": "Our team will call you to agree a time. Your request is not a confirmed booking.",
+    "feesNote": "Treatment costs are explained after your examination, before you decide.",
+    "accessibilityNote": "Call before your visit to discuss parking, access or any support you need.",
+    "reviewUrl": "",
+    "privacyRetention": "Contact the clinic to ask about access to or deletion of your appointment details.",
+    "whatsappEnabled": true,
+    "whatsappPhone": "+923151932127",
+    "email": "",
+    "brandTitle": "Jaskani",
+    "brandSubtitle": "Dental Care",
+    "logoUrl": "",
+    "whatsappMessage": "Hello, I would like to arrange a dental appointment."
+  },
+  "services": [
+    {
+      "id": "dental-consultation",
+      "name": "Dental Consultation",
+      "group": "Preventive",
+      "icon": "stethoscope",
+      "description": "A check-up and discussion of your concerns, so you understand what is happening and what the options are.",
+      "visible": true,
+      "imageUrl": "",
+      "mode": "cleaning"
+    },
+    {
+      "id": "scaling-polishing",
+      "name": "Scaling & Polishing",
+      "group": "Preventive",
+      "icon": "sparkles",
+      "description": "Professional cleaning that removes plaque and hardened deposits from around the gum line.",
+      "visible": true,
+      "imageUrl": "",
+      "mode": "cleaning"
+    },
+    {
+      "id": "oral-prophylaxis",
+      "name": "Oral Prophylaxis",
+      "group": "Preventive",
+      "icon": "shield-check",
+      "description": "Routine preventive cleaning and gum care, usually recommended on a regular schedule.",
+      "visible": true,
+      "imageUrl": "",
+      "mode": "cleaning"
+    },
+    {
+      "id": "fluoride-treatment",
+      "name": "Fluoride Treatment",
+      "group": "Preventive",
+      "icon": "droplets",
+      "description": "A topical application intended to help strengthen enamel and reduce the risk of decay.",
+      "visible": true,
+      "imageUrl": "",
+      "mode": "cleaning"
+    },
+    {
+      "id": "composite-filling",
+      "name": "Tooth & Composite Filling",
+      "group": "Restorative",
+      "icon": "layers",
+      "description": "Tooth-coloured material used to restore the shape and function of a decayed or damaged tooth.",
+      "visible": true,
+      "imageUrl": "",
+      "mode": "filling"
+    },
+    {
+      "id": "root-canal",
+      "name": "Root Canal Treatment",
+      "group": "Restorative",
+      "icon": "activity",
+      "description": "Treatment of an infected or inflamed tooth pulp, carried out with local anaesthetic.",
+      "visible": true,
+      "imageUrl": "",
+      "mode": "filling"
+    },
+    {
+      "id": "rct-consultation",
+      "name": "RCT Consultation",
+      "group": "Restorative",
+      "icon": "clipboard-list",
+      "description": "An assessment to determine whether root canal treatment is appropriate and how it would be planned.",
+      "visible": true,
+      "imageUrl": "",
+      "mode": "filling"
+    },
+    {
+      "id": "tooth-extraction",
+      "name": "Tooth Extraction",
+      "group": "Restorative",
+      "icon": "scissors",
+      "description": "Removal of a tooth when it cannot be saved, with aftercare guidance for healing.",
+      "visible": true,
+      "imageUrl": "",
+      "mode": "filling"
+    },
+    {
+      "id": "crown-bridge",
+      "name": "Crown & Bridge",
+      "group": "Restorative",
+      "icon": "crown",
+      "description": "Fixed restorations that cover a damaged tooth or replace a missing one between healthy teeth.",
+      "visible": true,
+      "imageUrl": "",
+      "mode": "crown"
+    },
+    {
+      "id": "dentures",
+      "name": "Dentures",
+      "group": "Restorative",
+      "icon": "smile",
+      "description": "Removable full or partial replacements for missing teeth, fitted and adjusted over several visits.",
+      "visible": true,
+      "imageUrl": "",
+      "mode": "filling"
+    },
+    {
+      "id": "teeth-whitening",
+      "name": "Teeth Whitening",
+      "group": "Cosmetic",
+      "icon": "sun",
+      "description": "Professional whitening to lighten surface staining. Results vary between individuals.",
+      "visible": true,
+      "imageUrl": "",
+      "mode": "healthy"
+    },
+    {
+      "id": "smile-design",
+      "name": "Smile Design",
+      "group": "Cosmetic",
+      "icon": "wand-sparkles",
+      "description": "A planned combination of cosmetic treatments, discussed and agreed with you before any work begins.",
+      "visible": true,
+      "imageUrl": "",
+      "mode": "healthy"
+    }
+  ],
+  "dentists": [
+    {
+      "id": "dr-farman",
+      "name": "Dr Farman",
+      "role": "Dentist",
+      "qualifications": "",
+      "bio": "Here to listen, explain your options and help you plan your dental care.",
+      "imageUrl": "/images/dr-farman.webp",
+      "visible": true,
+      "imageAlt": "Portrait of Dr Farman"
+    },
+    {
+      "id": "dr-usama-rehman",
+      "name": "Dr Usama Rehman",
+      "role": "Dental Surgeon",
+      "qualifications": "",
+      "bio": "A clear conversation about your concerns, treatment options and next steps.",
+      "imageUrl": "/images/dr-usama-rehman.webp",
+      "visible": true,
+      "imageAlt": "Portrait of Dr Usama Rehman"
+    },
+    {
+      "id": "dr-adnan",
+      "name": "Dr Adnan",
+      "role": "Dentist",
+      "qualifications": "",
+      "bio": "Thoughtful dental care, with time to ask questions before you decide.",
+      "imageUrl": "/images/dr-adnan.webp",
+      "visible": true,
+      "imageAlt": "Portrait of Dr Adnan"
+    }
+  ],
+  "faqs": [
+    {
+      "id": "booking",
+      "question": "How do I make an appointment?",
+      "answer": "Send a request using the form or call the clinic. The team will contact you to agree a time; sending a request does not confirm a booking.",
+      "visible": true
+    },
+    {
+      "id": "treatment",
+      "question": "Not sure which treatment you need?",
+      "answer": "Choose a consultation or select “Not sure yet” in the form. The dentist will examine your teeth and explain your options before you decide.",
+      "visible": true
+    },
+    {
+      "id": "cost",
+      "question": "Can I discuss costs before treatment?",
+      "answer": "Yes. Ask about the consultation fee when booking. Treatment costs depend on your examination and will be discussed before you proceed.",
+      "visible": true
+    },
+    {
+      "id": "nervous",
+      "question": "Feeling nervous about your visit?",
+      "answer": "Let us know when you book. You can ask questions, discuss your concerns and talk through the visit with the dentist.",
+      "visible": true
+    },
+    {
+      "id": "visit",
+      "question": "What happens at my first visit?",
+      "answer": "You will discuss what brought you in, have an examination and hear the recommended options. A consultation does not commit you to further treatment.",
+      "visible": true
+    }
+  ],
+  "gallery": {
+    "description": "Get familiar with the treatment room before your visit.",
+    "images": [
+      {
+        "id": "treatment-room",
+        "caption": "A look inside our G-13 clinic",
+        "imageUrl": "/images/treatment-room.webp",
+        "alt": "The treatment room at Jaskani Dental Care",
+        "visible": true
+      }
+    ]
+  },
+  "schemaVersion": 2,
+  "categories": [
+    {
+      "id": "Preventive",
+      "label": "Keep it healthy",
+      "note": "A little attention now. A healthier smile for the future."
+    },
+    {
+      "id": "Restorative",
+      "label": "Restore your smile",
+      "note": "Explore options for damaged, uncomfortable or missing teeth."
+    },
+    {
+      "id": "Cosmetic",
+      "label": "Love your smile",
+      "note": "Discuss the changes you have in mind, at your own pace."
+    }
+  ],
+  "sections": [
+    {
+      "id": "services",
+      "label": "Treatments",
+      "visible": true,
+      "inMenu": true
+    },
+    {
+      "id": "team",
+      "label": "Our dentists",
+      "visible": true,
+      "inMenu": true
+    },
+    {
+      "id": "journey",
+      "label": "Your visit",
+      "visible": true,
+      "inMenu": false
+    },
+    {
+      "id": "gallery",
+      "label": "The clinic",
+      "visible": true,
+      "inMenu": true
+    },
+    {
+      "id": "faqs",
+      "label": "Your questions",
+      "visible": true,
+      "inMenu": false
+    }
+  ],
+  "carePoints": [
+    {
+      "id": "0",
+      "text": "Care that starts with listening"
+    },
+    {
+      "id": "1",
+      "text": "Options explained clearly"
+    },
+    {
+      "id": "2",
+      "text": "Your pace. Your decision."
+    }
+  ],
+  "journeySteps": [
+    {
+      "id": "start",
+      "title": "Tell us what’s on your mind.",
+      "text": "A check-up, a concern, or simply a question. Start with a call, a message or an appointment request."
+    },
+    {
+      "id": "understand",
+      "title": "Understand your options.",
+      "text": "Meet your dentist, discuss your concerns and get a clear explanation of your treatment options and costs."
+    },
+    {
+      "id": "choose",
+      "title": "Take the next step, together.",
+      "text": "Choose a plan you feel comfortable with. Ask questions, take your time and understand what comes next."
+    }
+  ],
+  "socialLinks": [],
+  "appearance": {
+    "primaryColor": "#153f35",
+    "backgroundColor": "#faf9f6",
+    "accentColor": "#52735e",
+    "show3d": true
+  },
+  "seo": {
+    "title": "Jaskani Dental Care | Dental Care in G-13, Islamabad",
+    "description": "Family dental care in G-13, Islamabad. Consultations, scaling, fillings, root canal treatment, crowns, dentures and whitening — explained clearly before you decide. Call, WhatsApp or request an appointment.",
+    "siteUrl": "https://jaskanidentalcare.com",
+    "shareImageUrl": "/images/treatment-room.webp",
+    "shareImageAlt": "The treatment room at Jaskani Dental Care",
+    "faviconUrl": ""
+  },
+  "copy": {
+    "hero": {
+      "locationLabel": "Your neighbourhood dentist",
+      "locationDetail": "G-13, Islamabad",
+      "title": "A little care.\nA lot more",
+      "titleAccent": "reason to smile.",
+      "description": "Good dental care starts with feeling understood. Meet a team that listens, explains your options, and puts you at ease.",
+      "appointmentButton": "Request an appointment",
+      "whatsappButton": "Let’s talk on WhatsApp",
+      "callLabel": "Prefer a call?",
+      "teamCaption": "Real people. Personal care.",
+      "teamButton": "Get to know your dentists",
+      "artEyebrow": "HEALTHY SMILES START HERE",
+      "artTitle": "Care for your whole smile",
+      "artSubtitle": "Preventive · Restorative · Cosmetic",
+      "servicesButton": "Find the care you need"
+    },
+    "services": {
+      "eyebrow": "A little guidance goes a long way",
+      "title": "What can we",
+      "titleAccent": "help you with?",
+      "description": "From your regular check-up to a fresh start for your smile. Explore your options—we’ll help you decide what’s right for you.",
+      "artEyebrow": "YOUR SMILE, EXPLAINED",
+      "artCaption": "An illustrative view of dental care",
+      "enquireButton": "Ask about this treatment",
+      "helpText": "Not sure where to start?",
+      "helpButton": "A consultation is a good first step"
+    },
+    "team": {
+      "eyebrow": "Familiar faces. Thoughtful care.",
+      "title": "People who care",
+      "titleAccent": "about your smile.",
+      "description": "Feeling comfortable starts with knowing your dentist. We’re here to listen, answer your questions and plan your care together.",
+      "reviewButton": "Read patient feedback"
+    },
+    "journey": {
+      "eyebrow": "Your visit, made simpler",
+      "title": "Less uncertainty.",
+      "titleAccent": "More peace of mind.",
+      "appointmentButton": "Let’s start a conversation"
+    },
+    "gallery": {
+      "eyebrow": "Right here in your neighbourhood",
+      "title": "A place to feel",
+      "titleAccent": "at ease.",
+      "imageButton": "A closer look",
+      "directionsButton": "Get directions"
+    },
+    "faqs": {
+      "eyebrow": "Good questions. Clear answers.",
+      "title": "A little clarity,",
+      "titleAccent": "before you visit.",
+      "description": "Something else on your mind?\nWe’re only a call or message away."
+    },
+    "contact": {
+      "eyebrow": "Your next step, your way",
+      "title": "A call. A message.",
+      "titleAccent": "A healthier smile.",
+      "description": "However you prefer to get in touch, we’re here to help you plan your visit.",
+      "callLabel": "Give us a call",
+      "whatsappLabel": "Prefer a message?",
+      "whatsappButton": "Chat on WhatsApp",
+      "addressLabel": "Come say hello"
+    },
+    "footer": {
+      "eyebrow": "A healthier smile starts with a conversation",
+      "title": "We’d love to",
+      "titleAccent": "hear from you.",
+      "description": "Personal dental care in G-13, Islamabad.\nClear guidance, every step of the way.",
+      "exploreLabel": "Explore",
+      "servicesLabel": "Dental care",
+      "contactLabel": "Find us",
+      "note": "Every smile is different. Your care starts with an examination."
+    },
+    "navigation": {
+      "appointmentButton": "Let’s book a visit",
+      "contactLabel": "Contact",
+      "privacyLabel": "Privacy notice",
+      "callLabel": "Call",
+      "whatsappLabel": "WhatsApp",
+      "mobileAppointmentLabel": "Appointment"
+    },
+    "booking": {
+      "eyebrow": "Let’s find a time for you",
+      "title": "Request an appointment",
+      "nameLabel": "Your name",
+      "namePlaceholder": "Full name",
+      "phoneLabel": "Phone number",
+      "phonePlaceholder": "03XX XXXXXXX",
+      "serviceLabel": "How can we help?",
+      "servicePlaceholder": "Choose a treatment",
+      "unsureOption": "Not sure yet / general enquiry",
+      "dentistLabel": "Dentist preference",
+      "noPreferenceOption": "No preference",
+      "optionalLabel": "optional",
+      "detailsButton": "Add a preferred day, time or note",
+      "dateLabel": "Preferred day",
+      "timeLabel": "Preferred time",
+      "timePlaceholder": "e.g. evenings",
+      "preferencesNote": "These are preferences. The team will confirm availability with you.",
+      "messageLabel": "Anything you’d like us to know?",
+      "messagePlaceholder": "A question, a concern, or something that would make your visit easier.",
+      "consentText": "I agree to be contacted by phone or WhatsApp about this request.",
+      "submitButton": "Send appointment request",
+      "sendingText": "Sending your request…",
+      "successTitle": "Request received. Thank you!",
+      "successText": "The team will contact you to agree a time. Your appointment is confirmed only after you hear from the clinic.",
+      "footnote": "Need a quicker answer?"
+    }
+  },
+  "privacy": {
+    "eyebrow": "Your information",
+    "title": "Privacy notice",
+    "intro": "When you request an appointment, {clinicName} receives your name, phone number, treatment preference, optional dentist/date/time preferences, any note you choose to send, and your consent to be contacted.",
+    "contactTitle": "Contact the clinic",
+    "contactText": "For questions about your information, contact the clinic.",
+    "sections": [
+      {
+        "id": "use",
+        "title": "How your request is used",
+        "body": "The clinic uses these details to respond to your enquiry, discuss availability and arrange your visit. Please share only what is needed for the request; avoid sending medical records through this form."
+      },
+      {
+        "id": "delivery",
+        "title": "Where your request goes",
+        "body": "Depending on the site’s delivery configuration, requests are saved in the clinic’s protected appointment inbox or sent through Web3Forms to the clinic’s email address. Web3Forms may also deliver email notifications for inbox requests. The clinic’s hosting and email providers process information needed to provide those services."
+      },
+      {
+        "id": "links",
+        "title": "Phone, WhatsApp and Maps",
+        "body": "Calling opens your phone app. WhatsApp opens a message you review and send yourself. Directions open Google Maps. Those services have their own privacy policies. Your form details are not sent to WhatsApp unless you choose that option and send the message."
+      },
+      {
+        "id": "storage",
+        "title": "Storage and your choices",
+        "body": "Your draft is kept in this browser tab while you complete the form; it is not saved to local storage. {privacyRetention}"
+      },
+      {
+        "id": "cookies",
+        "title": "Cookies and measurement",
+        "body": "The public site does not set advertising cookies. The staff workspace uses a necessary sign-in cookie. The site emits interaction events such as a booking-button click without including names, phone numbers or message text; the clinic server stores only daily totals of these actions for up to 90 days. Do Not Track preferences are respected. No external analytics service is enabled."
+      }
+    ]
+  }
+}

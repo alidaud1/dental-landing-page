@@ -1,96 +1,94 @@
-import { Clock, MapPin, Phone } from 'lucide-react'
-import { clinic, navLinks, sectionIds } from '../../data/clinic'
-import { services } from '../../data/services'
-import { Container } from './Container'
-import { Logo } from './Logo'
-
-/** Six representative services — the full list lives in the Services section. */
-const footerServices = services.slice(0, 6)
-
-/** Read once at module load: the copyright year must not change mid-render. */
-const currentYear = new Date().getFullYear()
-
+import { ArrowUpRight, MapPin, Phone } from "lucide-react";
+import { useClinic, useContent, sectionAvailable } from "../../lib/siteContent";
+import { Logo } from "./Logo";
+const currentYear = new Date().getFullYear();
 export function Footer() {
+  const clinic = useClinic();
+  const content = useContent();
+  const services = content.services.filter((s) => s.visible);
+  const copy = content.copy.footer;
   return (
-    <footer className="bg-brand-900 text-brand-100">
-      <Container className="py-14 lg:py-16">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:gap-8">
-          <div className="flex flex-col gap-4">
+    <footer className="footer-new">
+      <div className="page-shell">
+        <div className="footer-top">
+          <div>
+            <p className="eyebrow">{copy.eyebrow}</p>
+            <h2>
+              {copy.title}
+              <br />
+              <em>{copy.titleAccent}</em>
+            </h2>
+          </div>
+          <a
+            href="#appointment"
+            className="footer-circle"
+            aria-label="Request an appointment"
+          >
+            <ArrowUpRight size={40} />
+          </a>
+        </div>
+        <div className="footer-grid">
+          <div>
             <Logo tone="dark" />
-            <p className="max-w-[38ch] text-sm leading-relaxed text-brand-200/80">
-              {clinic.description}
-            </p>
+            <p className="preserve-lines">{copy.description}</p>
+            {content.socialLinks.map((link) => (
+              <a
+                className="social-link"
+                key={link.id}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {link.label} <ArrowUpRight size={14} />
+              </a>
+            ))}
           </div>
-
           <nav aria-label="Footer">
-            <h2 className="font-display text-sm font-bold tracking-wide text-white">Explore</h2>
-            <ul className="mt-4 flex flex-col gap-2.5 text-sm">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="inline-flex min-h-8 items-center text-brand-200/80 transition-colors hover:text-white"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div>
-            <h2 className="font-display text-sm font-bold tracking-wide text-white">Services</h2>
-            <ul className="mt-4 flex flex-col gap-2.5 text-sm">
-              {footerServices.map((service) => (
-                <li key={service.id}>
-                  <a
-                    href={`#${sectionIds.services}`}
-                    className="inline-flex min-h-8 items-center text-brand-200/80 transition-colors hover:text-white"
-                  >
-                    {service.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h2 className="font-display text-sm font-bold tracking-wide text-white">Visit or call</h2>
-            <ul className="mt-4 flex flex-col gap-3.5 text-sm">
-              <li>
-                <a
-                  href={clinic.phone.href}
-                  className="inline-flex min-h-11 items-start gap-2.5 py-1 text-brand-200/80 transition-colors hover:text-white"
-                >
-                  <Phone className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                  {clinic.phone.display}
+            <strong>{copy.exploreLabel}</strong>
+            {content.sections
+              .filter((s) => sectionAvailable(content, s.id))
+              .map((s) => (
+                <a key={s.id} href={`#${s.id}`}>
+                  {s.label}
                 </a>
-              </li>
-              <li className="flex items-start gap-2.5 text-brand-200/80">
-                <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                <address className="not-italic">
-                  {clinic.address.street}
-                  <br />
-                  {clinic.address.locality} {clinic.address.postalCode}
-                </address>
-              </li>
-              <li className="flex items-start gap-2.5 text-brand-200/80">
-                <Clock className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                {clinic.hours.summary}
-              </li>
-            </ul>
+              ))}
+            <a href="/privacy">{content.copy.navigation.privacyLabel}</a>
+          </nav>
+          <nav aria-label="Treatments">
+            <strong>{copy.servicesLabel}</strong>
+            {services.slice(0, 4).map((s) => (
+              <a
+                href={
+                  sectionAvailable(content, "services")
+                    ? `#${s.id}`
+                    : "#appointment"
+                }
+                key={s.id}
+              >
+                {s.name}
+              </a>
+            ))}
+          </nav>
+          <div className="footer-contact">
+            <strong>{copy.contactLabel}</strong>
+            <a href={clinic.phoneHref}>
+              <Phone size={15} />
+              {clinic.phoneDisplay}
+            </a>
+            <a href={clinic.mapsUrl} target="_blank" rel="noopener noreferrer">
+              <MapPin size={15} />
+              {clinic.address}
+            </a>
+            <p>{clinic.hours}</p>
           </div>
         </div>
-
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-brand-200/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {currentYear} {clinic.name}, Islamabad. All rights reserved.
-          </p>
-          <p>
-            Information on this site is general and does not replace a dentist’s assessment.
-          </p>
+        <div className="footer-bottom">
+          <span>
+            © {currentYear} {clinic.name}
+          </span>
+          <span>{copy.note}</span>
         </div>
-      </Container>
+      </div>
     </footer>
-  )
+  );
 }

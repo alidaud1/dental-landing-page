@@ -40,6 +40,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Verify release before publishing
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+          npm test
+        env:
+          VITE_WEB3FORMS_KEY: ${{ vars.VITE_WEB3FORMS_KEY }}
+          VITE_APPOINTMENT_ENDPOINT: ${{ vars.VITE_APPOINTMENT_ENDPOINT }}
+
       - name: Compute image tag
         id: meta
         run: echo "short_sha=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"

@@ -60,6 +60,20 @@ fi
 
 echo "Container healthy."
 
+# Keep later manual restarts on this exact reviewed release, while allowing
+# future workflow runs to override it through the exported IMAGE_TAG.
+python3 - "$IMAGE_TAG" <<'PY'
+import os, pathlib, sys
+path = pathlib.Path('.env')
+lines = path.read_text().splitlines() if path.exists() else []
+lines = [line for line in lines if not line.startswith('IMAGE_TAG=')]
+lines.append('IMAGE_TAG=' + sys.argv[1])
+temporary = path.with_name('.env.release.tmp')
+temporary.write_text('\n'.join(lines) + '\n')
+temporary.chmod(0o600)
+os.replace(temporary, path)
+PY
+
 # Keep the disk tidy — but only dangling (untagged) layers. `prune -a` would
 # remove any tagged image without a running container, which on a shared
 # server means other projects' images, not just ours.

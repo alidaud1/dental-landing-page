@@ -1,3 +1,5 @@
+> **Redesign update:** The clinic supplied https://maps.app.goo.gl/6Mppky9PFgNH1QDF7 and requested Call, WhatsApp and form booking. The redesigned homepage uses that link, hides unverified reviews, and asks patients to confirm hours rather than asserting an unverified schedule. See `shared/content.json` for current copy; the older checklist below is historical context.
+
 # Content review — needs confirmation from the clinic
 
 This site was rebuilt from the content on the previous Jaskani website

@@ -36,5 +36,8 @@ jobs:
           # the form just falls back to demo mode.
           VITE_WEB3FORMS_KEY: ${{ vars.VITE_WEB3FORMS_KEY }}
 
+      - name: Test clinic API
+        run: npm test
+
       - name: Verify the image builds
         run: docker build -t ci-check .
